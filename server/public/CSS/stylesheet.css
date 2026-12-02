@@ -80,6 +80,75 @@ body[data-page="store"] .main-nav .logo {
     filter: invert(100%);
 }
 
+.main-menu-left {
+    position: absolute;
+    left: 5%;
+}
+
+.main-menu-left > li {
+    position: relative;
+    left: 5%;
+}
+
+.submenu-icon {
+    width: 15px;
+    height: 15px;
+    position: relative;
+    top: 3px;
+
+}
+
+.submenu {
+    display: none;
+    position: absolute;
+    top: 130%;
+    height: 0vh;
+    width: 175px;
+    z-index: 30;
+    padding: 0 5px 0 5px;
+    flex-direction: column;
+    overflow: hidden;
+    background-color: rgb(0, 0, 0);
+    transition: height 0.3s ease-in-out;
+    box-sizing: border-box;
+    border: 1px solid whitesmoke;
+}
+
+.submenu ul {
+    display: flex;
+    flex-direction: column;
+    align-items: strech;
+    width: 100%;
+    padding: 0;
+    margin: 0;
+}
+
+.submenu ul li {
+    margin: 0;
+    display: block;
+    width: 100%;
+}
+
+.submenu ul li a {
+    display: block;
+    box-sizing: border-box;
+    text-align: left;
+    color: whitesmoke;
+    font-family: "Stalinist One";
+    font-size: 9px;
+    text-transform: uppercase;
+    width: 100%;
+}
+
+.submenu ul li a:hover {
+    color: rgb(0, 255, 13);
+}
+
+.submenu-link {
+    cursor: pointer;
+    position: relative;
+}
+
 .mobile-menu-icon {
     display: none;
     color: whitesmoke;
@@ -249,7 +318,7 @@ nav ul li a {
     justify-content: center;
     align-items: center;
     text-transform: lowercase;
-    font-family: 'Stalinist One';
+    font-family: 'Instrument Serif';
     background-image: none;
 }
 
@@ -353,7 +422,7 @@ nav ul li a {
 #section2 {
     background-image:
     linear-gradient(rgba(0, 0, 0, 0.373), rgba(41, 41, 41, 0.755)),
-    url("../one-piece.jpg");
+    url("../alps.avif");
     background-position-y: 50%;
     background-size: cover;
     background-repeat: no-repeat;
@@ -366,6 +435,10 @@ nav ul li a {
     justify-content: center;
     align-items: center;
     overflow: hidden;
+    background-attachment: fixed;
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
 }
 
 #store-promo {
@@ -377,6 +450,11 @@ nav ul li a {
     justify-content: center;
     align-items: center;
     overflow: hidden;
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background: linear-gradient(rgba(0, 0, 0, 0.185), rgba(2, 2, 2, 0.391)), url(../alps.avif);
+    background-attachment: fixed;
     background-position: center;
     background-size: cover;
     background-repeat: no-repeat;
@@ -409,7 +487,7 @@ nav ul li a {
 }
 
 .section4-1 {
-    display: flex;
+    display: none;
     background-color: rgb(17, 16, 16);
     width: 100%;
     height: 100vh;
@@ -430,10 +508,12 @@ nav ul li a {
     object-fit: cover;
     border: 0;
     cursor: pointer;
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
 }
 
 .s4-image:hover {
-    animation: image-hover 300ms ease-out normal forwards;
 }
 
 .s4-image2 {
@@ -489,7 +569,11 @@ nav ul li a {
 }
 
 #store {
-    background-color: #ffffff;
+    background: linear-gradient( rgb(255, 255, 255), rgb(250, 248, 248)), url(../Images/non.jpg);
+    background-attachment: fixed;
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
     min-height: 85vh;
     z-index: 2;
     max-width: none;
@@ -498,7 +582,7 @@ nav ul li a {
     flex-wrap: wrap;
     justify-content: flex-start;
     align-items: center;
-    padding: 25px 25px 25px 25px;
+    padding: 25px 0px 25px 25px;
     box-sizing: border-box;
 }
 
@@ -547,7 +631,7 @@ nav ul li a {
 }
 
 #store ul::-webkit-scrollbar { height: 8px; padding-right: 4px;}
-#store ul::-webkit-scrollbar-track { background: #f1f1f1; }
+#store ul::-webkit-scrollbar-track { background: #fdfdfdbc; }
 #store ul::-webkit-scrollbar-thumb { background: #111; border-radius: 4px;}
 #store ul::-webkit-scrollbar-thumb:hover { background: #444; }
 
@@ -628,7 +712,6 @@ nav ul li a {
 .product-box {
     position: relative;
     text-align: center;
-    background-color: rgb(255, 255, 255);
     height: auto;
     min-width: 350px;
     display: flex;
@@ -642,6 +725,7 @@ nav ul li a {
     display: flex;
     width: 100%;
     margin: 0 auto;
+    padding: 0px;
     box-sizing: border-box;
     justify-content: center;
 }
@@ -1064,6 +1148,7 @@ nav ul li a {
     display: flex;
     flex-direction: column;
     gap: 50px;
+    padding: 50px;
     justify-content: center;
     text-align: center;
 }
@@ -1168,6 +1253,27 @@ nav ul li a {
     rgba(238, 255, 0, 0.2) 3px,
     transparent 4px
   );
+}
+
+.rain2 {
+  position: fixed;
+  top: 82px;
+  left: 0;
+  width: 100%;
+  height: calc(175% - 82px);
+  z-index: 0;
+  pointer-events: none;
+  box-sizing: border-box;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(255, 238, 0, 0.1) 0,
+    rgba(238, 255, 0, 0.2) 3px,
+    transparent 4px
+  );
+     --store-side-border: 19px;
+    box-sizing: border-box;
+    border-left: var(--store-side-border) solid white;
+    border-right: var(--store-side-border) solid white;
 }
 
 .onScrollReveal{
@@ -1308,11 +1414,12 @@ nav ul li a {
     text-decoration: none;
     display: inline-block;
     padding: 8px 30px;
-    border: 1px solid whitesmoke;
+    border: 2px solid whitesmoke;
     border-radius: 2px;
+    width: auto;
     background: none;
     color: rgb(247, 246, 246);
-    font-size: 1.5em;
+    font-size: 1.2em;
     font-family: 'Archivo Narrow';
     font-weight: 500;
     z-index: 9;
@@ -1458,10 +1565,10 @@ nav ul li a {
 }
 
 #btn:hover {
-    background: whitesmoke;
+    background: rgb(0, 0, 0);
     font-weight: 600;
-    border: 1px solid whitesmoke;
-    color: rgb(0, 0, 0);
+    border: none;
+    color: rgb(255, 255, 255);
     
 }
 
@@ -1474,10 +1581,10 @@ nav ul li a {
 
 #store-title-section {
     position: relative;
-    height: 26vh;
+    height: 55vh;
     width: 100%;
     display: flex;
-
+    z-index: -2;
     justify-content: center;
     overflow: hidden;
 }
@@ -1591,6 +1698,7 @@ nav ul li a {
   left: 0;
   align-items: center;
   width: 100%;
+  height: 70vh;
   max-height: 100%;
   object-fit: cover;
   object-position: center;
@@ -1601,6 +1709,11 @@ nav ul li a {
     box-sizing: border-box;
     border-left: var(--store-side-border) solid white;
     border-right: var(--store-side-border) solid white;
+    background-image: url(../alps.avif);
+    background-attachment: fixed;
+    background-position: 0% 100%;
+    background-size: cover;
+    background-repeat: no-repeat;
 
 }
 
@@ -1781,37 +1894,53 @@ img {
     font-family: "Helvetica";
     font-size: 10px;
     font-weight: 600;
-    padding: 15px;
-    padding-left: 100px;
+    padding: 14px;
+    padding-left: 65px;
     display: flex;
-    width: 100%;
+    width: auto;
     pointer-events: none;
     transition: 0.3s;
+}
+
+.item-count {
+    font-family: "Helvetica";
+    font-size: 11px;
+    padding-bottom: 1px;
+    color: gray;
+    font-weight: 600;
+    display: inline-block;
+    pointer-events: none;
 }
 
 .store-title-wrapper {
     width: 100%;
     position: sticky;
     top: 52px;
-    width: 100%;
+    width: 94%;
     z-index: 77;
     border-top: 1px solid whitesmoke;
-    display: inline-flex;
+    border: 1px solid black;
+    margin: 0 18px 0 18px;
     align-items: center;
-    justify-content: center;
     background-color: white;
+    box-sizing: border-box;
+    display: flex;
+    width: calc(100% - var(--store-side-border) - var(--store-side-border));
+    margin: 0 18px 0 18px;
+    transition: 0.3s;
 }
 
 .store-sort-btn {
     font-size: 11px;
     font-family: 'Helvetica';
-        color: rgb(248, 245, 245);
+    color: rgb(248, 245, 245);
     background-color:rgb(36, 36, 36);
     white-space: nowrap;
     padding: 8px;
     margin-right: 55px;
     cursor: pointer;
-    display: flex;
+    position: absolute;
+    right: 0px;
     align-items: center;
     justify-content: center;
     transition: 200ms;
@@ -1832,7 +1961,6 @@ img {
     background-color: white;
     padding: 26px 14px 10px 14px;
     margin: 0px 0px 0px 0px;
-    border: 1px solid whitesmoke;
 }
 
 .sort-menu-title {
@@ -1881,13 +2009,12 @@ img {
     flex-direction: column;
     align-items: center;
     z-index: 82;
-    width: 5%;
-    right: 3%;
+    width: 0;
+    top: 100%;
+    right:  -1px;
     z-index: 10;
     overflow-x: hidden;
-    top: 100%;
-    background-color: whitesmoke;
-    border-radius: 8px;
+    background-color: rgb(255, 255, 255);
     height: 0;
     transition: 0.3s;
 }
@@ -2442,7 +2569,6 @@ img {
     }
 
     #logo {
-        filter: invert(100%);
     }
 
     .logo {
@@ -2459,6 +2585,7 @@ img {
     }
 
     #store-title-section {
+        height: 28vh;
     }
 
     #store-promo {
@@ -2489,17 +2616,20 @@ img {
 
     .store-title-wrapper {
         width: 100%;
-        justify-content: center;
         position: sticky;
-        margin-top: none;
-        top: 0;
-        display: inline-flex;
+        top: 52px;
+        width: 94%;
+        z-index: 77;
+        border-top: 1px solid whitesmoke;
+        border: 1px solid black;
+        margin: 0 18px 0 18px;
         align-items: center;
+        background-color: white;
         box-sizing: border-box;
         display: flex;
         width: calc(100% - var(--store-side-border) - var(--store-side-border));
-        margin-inline: auto;
-        justify-content: center;
+        margin: 0 18px 0 18px;
+        transition: 0.3s;
     }
 
 
@@ -2525,22 +2655,23 @@ img {
     font-size: 16px;
     padding-left: 19px;
     padding-top: 8px;
+    padding-right: 5px;
     display: flex;
-    width: 100%;
+    width: auto;
     pointer-events: none;
 }
 
     #store {
         padding: 20px 5px;
+        padding-right: 0px;
         padding-top: 20%;
         min-height: 55vh;
+        background-color: none;
     }
 
     #store ul {
         flex-direction: row;
         flex-wrap: nowrap;
-        padding-left: 5px;
-        padding-bottom: 10px;
         justify-content: flex-start;
         overflow-y: hidden;
         overflow-x: scroll;
@@ -2569,10 +2700,10 @@ img {
 
     .product-box {
     min-width: 0;
-    min-height: 299px;
+    min-height: 332px;
     width: 100%;
     padding: none;
-    background-color: white;
+    background: linear-gradient(rgba(251, 249, 249, 0.318), rgba(255, 255, 255, 0.575));
     border: 1px solid black;
     }
 
@@ -2637,7 +2768,7 @@ img {
     .maintitle2 {
         position: relative;
         font-size: 3em;
-        padding-left: 55px;
+        padding-left: 20px;
         padding-right: 20px;
         text-align: left;
     }
@@ -2650,6 +2781,12 @@ img {
     .scrolling-bar2{
         height: 39px;
     }
+
+    .scrolling-bar2{
+        height:  72px;
+    }
+
+    
     .s-bar-image {
         height: 60px;
         filter: invert(100%);
@@ -2663,14 +2800,22 @@ img {
         font-size: 3vw;
     }
 
+    .s-bar-text2 {
+     font-size: 4.7vw;
+}
+
     .section3-text2 {
         position: relative;
         top: -60px;
         text-align: left;
         font-size: 11px;
         padding-bottom: 50px;
-        padding-left: 45px;
+        padding-left: 20px;
         padding-right: 20px;
+    }
+
+    .section3-title-container {
+        padding: 0px;
     }
 
     .quote {
@@ -2685,7 +2830,6 @@ img {
 
 
     .section4-1 {
-    display: none;
     background-color: rgb(17, 16, 16);
     width: 100%;
     height: 100vh;
@@ -2697,7 +2841,7 @@ img {
 }
 
     .slide-title {
-        font-size: 3.5em;
+        font-size: 3em;
         background-color: rgba(255, 255, 255, 0);
         top: 10%;
         width: 100%;
@@ -2706,8 +2850,9 @@ img {
     }
 
     #btn {
-        font-size: 16px;
+        font-size: 14px;
         font-weight: 400;
+        width: 50%;
         white-space: normal;
         padding: 8px 20px;
         text-align: center;
@@ -2796,7 +2941,7 @@ img {
         display: grid;
         padding-right: 8px;
         padding-left: 8px;
-        padding-top: 50px;
+        padding-top: 20px;
         padding-bottom: 50px;
         gap: 7px;
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -3025,6 +3170,13 @@ img {
 
     .product-carousel{
         opacity: 1;
+    }
+}
+
+@media (max-width: 768px) {
+    #store,
+    #section3 {
+        margin-bottom: -1px;
     }
 }
 

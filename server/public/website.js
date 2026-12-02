@@ -191,21 +191,39 @@ for (i = 0; i < collapsible.length; i++) {
     });
 }
 
+
+const submenuLinks = document.querySelectorAll(".submenu-link");
+
+submenuLinks.forEach(function(link) {
+    link.addEventListener("click",function() {
+        const submenu = link.closest("li").querySelector(".submenu");
+        const submenuIcon = link.closest("li").querySelector(".submenu-icon");
+        submenuIcon.src = submenu.style.display === "block" ? "CSS/down.png" : "CSS/up.png";
+
+        const isOpen = submenu.style.display === "block";
+
+        submenu.style.display = isOpen ? "none" : "block";
+        submenu.style.height = isOpen ? "0px" : "auto";
+    });
+});
+
 const sortBtn = document.querySelector(".store-sort-btn"); 
 const sortMenu = document.querySelector("#sort-menu");
-const sortCloseBtn = document.querySelector(".sort-menu-close")
+const sortCloseBtn = document.querySelector(".sort-menu-close");
 
 if (sortBtn && sortMenu && sortCloseBtn) {
     sortBtn.addEventListener("click", function() {
         function openSortMenu() {
-            sortMenu.style.width = window.innerWidth <= 768 ? "70%" : "20%";
-            sortMenu.style.height = window.innerWidth <= 768 ? "50vw" : "25vw";
+            sortMenu.style.border = "1px solid black";
+            sortMenu.style.width = window.innerWidth <= 768 ? "30%" : "30%";
+            sortMenu.style.height = window.innerWidth <= 768 ? "55vh" : "55vh";
         }
         openSortMenu();
     });
 
     sortCloseBtn.addEventListener("click", function(){
         function closeSortMenu() {
+            sortMenu.style.border = "none";
         sortMenu.style.width = "0px";
         sortMenu.style.height = "0px";
         }
@@ -254,6 +272,11 @@ document.addEventListener("DOMContentLoaded", function() {
     const promoBar = document.querySelector(".promo-bar");
     const promoBarHeight = promoBar?.offsetHeight ?? 16;
     const navBar = document.querySelector(".main-nav")
+
+
+
+
+
     function checkPromoBar() {
         if (window.scrollY > promoBarHeight) {
             navBar.classList.add("scrolled");
@@ -280,6 +303,7 @@ document.addEventListener("DOMContentLoaded", function() {
         const storeBar = document.querySelector(".store-title-wrapper");
         const storeNavHeight = (navBar.offsetHeight + storeBar.offsetHeight);
         const storeTitle = document.querySelector(".store-subtitle");
+        const titleMenu = document.querySelector(".store-title-wrapper");
         const logo = document.querySelector("#logo");
         let lastScrollY = window.scrollY;
 
@@ -291,11 +315,13 @@ document.addEventListener("DOMContentLoaded", function() {
             navBar.classList.remove("is-hidden");
             storeBar.style.top = "52px";
             storeTitle.style.fontSize = "15px";
+            titleMenu.style.margin = "18px";
 
         } else {
             navBar.classList.add("is-hidden");
             storeBar.style.top = "0px";
             storeTitle.style.fontSize = "13px";
+            titleMenu.style.margin = "0px";
         } 
 
         lastScrollY = currentScrollY;
@@ -487,6 +513,12 @@ const products = [
 ({id: "canada-nocta", mainImage: "product2.webp", images: ["product2.2.avif","product2.webp"], name: "Canada x Nocta", size:"M", price: "$89.99 CAD" }),
 ({id: "brazil-away", mainImage: "product1.jpg", images: ["product1.jpg", "product.webp"], name: "Brazil National Team 2026 Stadium Away", size:"M", price: "$72.99 CAD" })
 ]
+
+const itemCount = document.querySelector(".item-count");
+let itemCountValue = products.length + 1;
+if (itemCount) {
+    itemCount.textContent = `(${itemCountValue}) Items`;
+}
 
 function saveCart(cartList) {
     const products = Array.from(cartList.querySelectorAll(".cart-item")).map(function(item) {
