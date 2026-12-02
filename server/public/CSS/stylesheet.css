@@ -420,9 +420,6 @@ nav ul li a {
 }
 
 #section2 {
-    background-image:
-    linear-gradient(rgba(0, 0, 0, 0.373), rgba(41, 41, 41, 0.755)),
-    url("../alps.avif");
     background-position-y: 50%;
     background-size: cover;
     background-repeat: no-repeat;
