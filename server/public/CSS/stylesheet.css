@@ -1257,7 +1257,7 @@ nav ul li a {
   top: 82px;
   left: 0;
   width: 100%;
-  height: calc(175% - 82px);
+  height: calc(40% - 82px);
   z-index: 0;
   pointer-events: none;
   box-sizing: border-box;
@@ -1706,7 +1706,6 @@ nav ul li a {
     box-sizing: border-box;
     border-left: var(--store-side-border) solid white;
     border-right: var(--store-side-border) solid white;
-    background-image: url(../alps.avif);
     background-attachment: fixed;
     background-position: 0% 100%;
     background-size: cover;
@@ -1929,6 +1928,7 @@ img {
 
 .store-sort-btn {
     font-size: 11px;
+    display: flex;
     font-family: 'Helvetica';
     color: rgb(248, 245, 245);
     background-color:rgb(36, 36, 36);
@@ -2588,6 +2588,7 @@ img {
     #store-promo {
     position: relative;
     width: 100%;
+    background: none;
     min-height: 45vh;
     height: auto;
     display: flex;
@@ -2628,6 +2629,17 @@ img {
         margin: 0 18px 0 18px;
         transition: 0.3s;
     }
+
+    
+.item-count {
+    font-family: "Helvetica";
+    font-size: 11px;
+    padding-bottom: 7px;
+    color: gray;
+    font-weight: 600;
+    display: inline-block;
+    pointer-events: none;
+}
 
 
 

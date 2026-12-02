@@ -215,7 +215,7 @@ if (sortBtn && sortMenu && sortCloseBtn) {
     sortBtn.addEventListener("click", function() {
         function openSortMenu() {
             sortMenu.style.border = "1px solid black";
-            sortMenu.style.width = window.innerWidth <= 768 ? "30%" : "30%";
+            sortMenu.style.width = window.innerWidth <= 768 ? "50%" : "30%";
             sortMenu.style.height = window.innerWidth <= 768 ? "55vh" : "55vh";
         }
         openSortMenu();
