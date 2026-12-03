@@ -738,9 +738,15 @@ function addToScrollingTitle(){
     scrollingBars.forEach(function(scrollingBar) {
         const scrollingTextItems = [
             "welcome to the mehdi verse", 
+            "SHOP THE VERSE",
             "welcome to the mehdi verse",
+            "SHOP THE VERSE",
             "welcome to the mehdi verse",
+            "SHOP THE VERSE",
+            "welcome to the mehdi verse", 
+            "SHOP THE VERSE",
             "welcome to the mehdi verse",
+            "SHOP THE VERSE",
             "welcome to the mehdi verse",
         ]; 
 
