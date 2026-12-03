@@ -731,3 +731,48 @@ function addToScrollingText(){
 
 
 addToScrollingText();
+
+function addToScrollingTitle(){
+    const scrollingBars = document.querySelectorAll(".scrolling-title-bar");
+
+    scrollingBars.forEach(function(scrollingBar) {
+        const scrollingTextItems = [
+            "welcome to the mehdi verse", 
+            "welcome to the mehdi verse",
+            "welcome to the mehdi verse",
+            "welcome to the mehdi verse",
+            "welcome to the mehdi verse",
+        ]; 
+
+        const track = document.createElement("div");
+        track.className = "s-title-bar-track";
+
+        for (let copy = 0; copy < 2; copy++) {
+            const group = document.createElement("div");
+            group.className = "s-title-bar-group";
+
+        let i = 0;
+
+        scrollingTextItems.forEach(function(item) {
+            if (typeof item === "string") {
+                const textItem = document.createElement("p");
+                    textItem.classList.add("s-title-bar-text");
+                    textItem.textContent = item;
+                    group.append(textItem);
+                    i = i + 1
+            } else {
+            return;
+        }
+            }); 
+            
+
+        if (copy === 1) group.setAttribute("aria-hidden", "true");
+        track.append(group);
+    }
+
+    scrollingBar.replaceChildren(track);
+    });
+}
+
+
+addToScrollingTitle();

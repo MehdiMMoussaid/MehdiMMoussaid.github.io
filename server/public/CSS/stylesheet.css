@@ -272,10 +272,37 @@ nav ul li a {
     transition: 0.3s;
 }
 
+.scrolling-title-bar {
+    position: absolute;
+    z-index: 80;
+    width: 100%;
+    top: 200px;
+    height: 100px;
+    z-index: 78;
+    overflow: hidden;
+    background-image: none;
+    transition: 0.3s;
+}
+
+.s-title-bar-track {
+    display: flex;
+    width: max-content;
+    animation: scrollingtext 65s linear infinite;
+}
+
 .s-bar-track {
     display: flex;
     width: max-content;
     animation: scrollingtext 25s linear infinite;
+}
+
+.s-title-bar-group {
+    display: flex;
+    flex: 0 0 max-content;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 3rem;
+    padding-inline: 3rem;
 }
 
 .s-bar-group {
@@ -300,6 +327,21 @@ nav ul li a {
     display: flex;
     white-space: nowrap;
     color: rgb(1, 1, 1);
+    justify-content: center;
+    align-items: center;
+    text-transform: lowercase;
+    font-family: 'Instrument Serif';
+    background-image: none;
+}
+
+.s-title-bar-text {
+    width: auto;
+    flex: 0 0 auto;
+    font-weight: 700;
+    font-size:  2vw;
+    display: flex;
+    white-space: nowrap;
+    color: rgb(251, 251, 251);
     justify-content: center;
     align-items: center;
     text-transform: lowercase;
@@ -1191,8 +1233,7 @@ nav ul li a {
     -webkit-text-fill-color: transparent;
         color: transparent;
     white-space: nowrap;
-    padding: 8px;
-    font-size: 4.7vw;
+    font-size: clamp(2rem, 13.8vw, 17rem);
     z-index: 9;
     left: 0;
     width: 100%;
@@ -1257,7 +1298,7 @@ nav ul li a {
   top: 82px;
   left: 0;
   width: 100%;
-  height: calc(40% - 82px);
+  height: calc(100% - 82px);
   z-index: 0;
   pointer-events: none;
   box-sizing: border-box;
@@ -1489,6 +1530,7 @@ nav ul li a {
 }
 
 .slideshow-container {
+    position: relative;
     height: 100%;
     width: 100%;
 }
@@ -2674,6 +2716,7 @@ img {
         padding: 20px 5px;
         padding-right: 0px;
         padding-top: 20%;
+        padding-bottom: none;
         min-height: 55vh;
         background-color: none;
     }
@@ -2784,6 +2827,7 @@ img {
 
     .maintitle3 {
     font-size: 2em;
+    padding-top: none;
     }
 
     .scrolling-bar, 
@@ -2811,6 +2855,33 @@ img {
 
     .s-bar-text2 {
      font-size: 4.7vw;
+}
+
+.s-title-bar-text {
+    width: auto;
+    flex: 0 0 auto;
+    font-weight: 700;
+    font-size:  8.5vw;
+    display: flex;
+    white-space: nowrap;
+    color: rgb(251, 251, 251);
+    justify-content: center;
+    align-items: center;
+    text-transform: lowercase;
+    font-family: 'Instrument Serif';
+    background-image: none;
+}
+
+.scrolling-title-bar {
+    position: absolute;
+    z-index: 80;
+    width: 100%;
+    top: 14%;
+    height: 100px;
+    z-index: 78;
+    overflow: hidden;
+    background-image: none;
+    transition: 0.3s;
 }
 
     .section3-text2 {
@@ -2850,7 +2921,7 @@ img {
 }
 
     .slide-title {
-        font-size: 3em;
+        font-size: 3.3em;
         background-color: rgba(255, 255, 255, 0);
         top: 10%;
         width: 100%;
@@ -3158,6 +3229,27 @@ img {
 
 .rain {
     height: 125%;
+}
+
+.rain2 {
+  position: fixed;
+  top: 82px;
+  left: 0;
+  width: 100%;
+  height: calc(40% - 82px);
+  z-index: 0;
+  pointer-events: none;
+  box-sizing: border-box;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(255, 238, 0, 0.1) 0,
+    rgba(238, 255, 0, 0.2) 3px,
+    transparent 4px
+  );
+     --store-side-border: 19px;
+    box-sizing: border-box;
+    border-left: var(--store-side-border) solid white;
+    border-right: var(--store-side-border) solid white;
 }
 }
 
