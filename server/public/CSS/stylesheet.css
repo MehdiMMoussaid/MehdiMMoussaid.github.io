@@ -248,6 +248,10 @@ nav ul li a {
     color: rgb(7, 7, 7);
 }
 
+input[type="text"] {
+    margin-left: 3px;
+}
+
 .scrolling-bar {
     position: static;
     z-index: 80;
@@ -255,7 +259,7 @@ nav ul li a {
     height: 65px;
     z-index: 78;
     overflow: hidden;
-    background-color: rgb(241, 241, 241);
+    background-color: rgb(255, 255, 255);
     background-image: none;
     transition: 0.3s;
 }
@@ -276,7 +280,7 @@ nav ul li a {
     position: absolute;
     z-index: 80;
     width: 100%;
-    top: 200px;
+    top: 18%;
     height: 100px;
     z-index: 78;
     overflow: hidden;
@@ -287,7 +291,7 @@ nav ul li a {
 .s-title-bar-track {
     display: flex;
     width: max-content;
-    animation: scrollingtext 65s linear infinite;
+    animation: scrollingtext 150s linear infinite;
 }
 
 .s-bar-track {
@@ -301,7 +305,7 @@ nav ul li a {
     flex: 0 0 max-content;
     justify-content: flex-start;
     align-items: center;
-    gap: 3rem;
+    gap: 1rem;
     padding-inline: 3rem;
 }
 
@@ -337,15 +341,15 @@ nav ul li a {
 .s-title-bar-text {
     width: auto;
     flex: 0 0 auto;
-    font-weight: 700;
-    font-size:  1.5vw;
+    font-weight: 600;
+    font-size:  16px;
     display: flex;
     white-space: nowrap;
     color: rgb(251, 251, 251);
     justify-content: center;
     align-items: center;
-    text-transform: lowercase;
-    font-family: 'Instrument Serif';
+    text-transform: uppercase;
+    font-family: 'Archivo Narrow';
     background-image: none;
 }
 
@@ -493,6 +497,10 @@ nav ul li a {
     background-size: cover;
     background-repeat: no-repeat;
     background: linear-gradient(rgba(0, 0, 0, 0.185), rgba(2, 2, 2, 0.391)), url(../alps.avif);
+        --store-side-border: 30px;
+    box-sizing: border-box;
+    border-left: var(--store-side-border) solid white;
+    border-right: var(--store-side-border) solid white;
     background-attachment: fixed;
     background-position: center;
     background-size: cover;
@@ -633,21 +641,20 @@ nav ul li a {
     display: flex;
     flex-direction: row;
     flex-wrap: wrap;
-    justify-content: center;
-    align-items: center;
     padding: 25px 25px 25px 25px;
     box-sizing: border-box;
+    justify-content: center;
+    align-items: center;
 }
 
 .collections-text {
     position: absolute;
-    font-size: 7vw;
-    font-family: "Helvetica";
+    top: 0px;
+    font-family: "Instrument Serif";
     color: whitesmoke;
     z-index: 10;
-    top: 26%;
-    width: 100%;
-    text-align: center;
+    width: auto;
+    text-align: right;
     opacity: 0.9;
 }
 
@@ -656,7 +663,6 @@ nav ul li a {
     height: 100%;
     display: flex;
     position: relative;
-    justify-content: center;
 }
 
 #collections > div {
@@ -912,17 +918,17 @@ nav ul li a {
 }
 
 .store-product-title {
-    color: rgb(43, 42, 42);
-    font-family: "Archivo Narrow";
-    font-weight: 700;
+    color: rgb(0, 0, 0);
+    font-family: "Helvetica";
+    font-weight: 600;
     width: 100%;
     font-size: 12px;
     text-align: left;
-    line-height: 1.06em;
+    line-height: 1.6em;
     text-decoration: none;
     list-style: none;
     padding-top: 20px;
-    padding-bottom: 5px;
+    padding-bottom: 0px;
     padding-left: 0;
     text-transform: uppercase;
 }
@@ -932,7 +938,17 @@ nav ul li a {
     font-size: 12px;
     font-weight: 300;
     color: rgba(0, 0, 0, 0.9);
-    margin-top: 4px;
+    line-height: 1.06em;
+}
+
+.store-price-tag {
+    font-family:'Helvetica';
+    font-size: 11px;
+    position: relative;
+    width: auto;
+    white-space: nowrap;
+    font-weight: 300;
+    color: rgba(0, 0, 0, 0.9);
     line-height: 1.06em;
 }
 
@@ -1930,7 +1946,7 @@ img {
     position: relative;
     flex-shrink: 0;
     min-width: 100%;
-    aspect-ratio: 1 / 1;
+    aspect-ratio: 3 / 4;
     overflow: hidden;
     background-color:rgb(230, 230, 230);
 }
@@ -2882,22 +2898,21 @@ img {
     width: auto;
     flex: 0 0 auto;
     font-weight: 700;
-    font-size:  8.5vw;
+    font-size:  24px;
     display: flex;
     white-space: nowrap;
     color: rgb(251, 251, 251);
     justify-content: center;
     align-items: center;
-    text-transform: lowercase;
-    font-family: 'Instrument Serif';
     background-image: none;
 }
+
 
 .scrolling-title-bar {
     position: absolute;
     z-index: 80;
     width: 100%;
-    top: 14%;
+    top: 20%;
     height: 100px;
     z-index: 78;
     overflow: hidden;
@@ -2942,7 +2957,7 @@ img {
 }
 
     .slide-title {
-        font-size: 3.3em;
+        font-size: clamp(2rem, 13vw, 17rem);
         background-color: rgba(255, 255, 255, 0);
         top: 10%;
         width: 100%;
@@ -2953,7 +2968,7 @@ img {
     #btn {
         font-size: 14px;
         font-weight: 400;
-        width: 50%;
+        width: auto;
         white-space: normal;
         padding: 8px 20px;
         text-align: center;
@@ -2979,6 +2994,10 @@ img {
         margin: 0;
         margin: 0 0 20px 0;
     }
+
+    .collections-text {
+    }
+
     #collections > div {
         width: 100%;
         height: auto;

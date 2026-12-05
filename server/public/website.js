@@ -586,7 +586,7 @@ function addToStore(product, storeList) {
     name.textContent = product.name
 
     const price = document.createElement("p");
-    price.classList.add("price-tag");
+    price.classList.add("store-price-tag");
     price.textContent = product.price; 
 
     const prevBtn = document.createElement("button");
