@@ -7,7 +7,7 @@
         <title>Website</title>
         <link rel="stylesheet" type="text/css" href="CSS/stylesheet.css">
     </head>
-    <body>
+    <body data-page="product-page">
          <nav class="promo-bar">
             <p class="promo-bar-text">BUY 2 - FREE SHIPPING CA/US · $15 OFF INTERNATIONAL</p>
         </nav>
@@ -21,7 +21,7 @@
                 <li><a href="about-page.html">ABOUT</a></li>
                 <li><a href="store.html">STORE</a></li>
                 <li class="cart-link"><svg class="cart-icon" width="32" height="32" fill="none" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <path fill-rule="evenodd" clip-rule="evenodd" d="M21 4H11V8H6V28H26V8H21V4ZM20 8H12V6H20V8ZM8 10H24V26H8V10Z" fill="var(--icon-primary-color, #000)"></path>
+    <path fill-rule="evenodd" clip-rule="evenodd" d="M21 4H11V8H6V28H26V8H21V4ZM20 8H12V6H20V8ZM8 10H24V26H8V10Z" fill="var(--icon-primary-color, #fff)"></path>
   </svg></li>
             </ul>
         <div class="mobile-menu">
@@ -37,13 +37,119 @@
             </ul>
         </div>
         </nav>
-        <div id="cart-menu">
+<div id="cart-menu">
             <span class="cart-menu-close"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
     <path d="M12 2L2 12" stroke="currentColor" stroke-width="var(--icon-stroke-width)" stroke-linecap="round" stroke-linejoin="round"></path>
     <path d="M12 12L2 2" stroke="currentColor" stroke-width="var(--icon-stroke-width)" stroke-linecap="round" stroke-linejoin="round"></path>
   </svg></span>
             <p class="cart-menu-title"></p>
-            <div class="cart-items-list">
+            <div class="cart-items-list" data-lenis-prevent>
+                    <section id="recommended" hidden>
+            <h2 class="collection-title">YOU MAY ALSO LIKE</h2>
+            <ul class="product-list">
+                <li><article class="recommended-product-box">
+                    <div class="image-container">
+                            <img src="product1.jpg" class="product-image-main">
+                        <div class="product-carousel">
+                            <img src="product1.jpg" class="product-image">
+                            <img src="product2.2.avif" class="product-image">
+                            <img src="product2.webp" class="product-image">
+                        </div>
+                    <a href="product-page.html" class="image-link-overlay"></a>
+                    <button class="product-arrow-button-prev" type="button"></button>
+                    <button class="product-arrow-button-next" type="button"></button>
+                    </div>
+                    <a class="product-title" href="">Brazil National Team 2026 Stadium Away</a>
+                    <p>
+                        <span class="price-tag">$72.99 CAD</span>
+                        <span>
+                            <s style="margin-left: 10px;  opacity: 0.6;" class="old-price">$129.99 CAD</s>
+                        </span>
+                    </p>
+                </article></li>
+                
+                <li><article class="recommended-product-box">
+                    <div class="image-container">
+                        <img src="product2.webp" class="product-image-main">
+
+                        <div class="product-carousel">
+                            <img src="product2.webp" class="product-image">
+                            <img src="product2.2.avif" class="product-image">
+                        </div>
+                    <a href="product-page.html" class="image-link-overlay"></a>
+                    <button class="product-arrow-button-prev" type="button"></button>
+                    <button class="product-arrow-button-next" type="button"></button>
+                    </div>
+                    <a class="product-title" href="">Canada x Nocta</a>
+                    <p>
+                        <span class="price-tag">$89.99 CAD</span>
+                        <span>
+                            <s style="margin-left: 10px; opacity: 0.6;" class="old-price">$129.99 CAD</s>
+                        </span>
+                    </p>
+                </article></li>
+                <li><article class="recommended-product-box">
+                    <div class="image-container">
+                        <img src="product3.3.jpg" class="product-image-main">
+                        <div class="product-carousel">
+                            <img src="product3.3.jpg" class="product-image">
+                            <img src="product3.webp" class="product-image">
+                        </div>
+                        <a href="product-page.html" class="image-link-overlay"></a>
+                            <button class="product-arrow-button-prev" type="button"></button>
+                            <button class="product-arrow-button-next" type="button"></button>
+                    </div>
+                    <a class="product-title" href="">F.C. Barcelona 2026/27 Stadium Away</a>
+                    <p>
+                        <span class="price-tag">$99.99 CAD</span>
+                        <span>
+                            <s style="margin-left: 10px;  opacity: 0.6;" class="old-price">$129.99 CAD</s>
+                        </span>
+                    </p>
+                    </article></li>
+                                <li><article class="recommended-product-box">
+                    <div class="image-container">
+                        <img src="product3.webp" class="product-image-main">
+                        <div class="product-carousel">
+                            <img src="product3.3.jpg" class="product-image">
+                            <img src="product3.webp" class="product-image">
+                        </div>
+                        <a href="product-page.html" class="image-link-overlay"></a>
+                        <button class="product-arrow-button-prev" type="button"></button>
+                        <button class="product-arrow-button-next" type="button"></button>
+                    </div>
+                    <a class="product-title" href="">F.C. Barcelona 2026/27 Stadium Away</a>
+                    <p>
+                        <span class="price-tag">$99.99 CAD</span>
+                        <span>
+                            <s style="margin-left: 10px;  opacity: 0.6;" class="old-price">$129.99 CAD</s>
+                        </span>
+                    </p>
+                    </article></li>
+                    <li><article class="recommended-product-box">
+                    <div class="image-container">
+                        <a href="index.html">
+                            <img src="product.webp" class="product-image-main">
+                        </a>
+                        <div class="product-carousel">
+                            <img src="images.jpg" class="product-image">
+                            <img src="product2.2.avif" class="product-image">
+                            <img src="product2.webp" class="product-image">
+                        </div>
+                    <a href="product-page.html" class="image-link-overlay"></a>
+                    <button class="product-arrow-button-prev" type="button"></button>
+                    <button class="product-arrow-button-next" type="button"></button>
+                    </div>
+                    <a class="product-title" href="">Brazil National Team 2026 Stadium Away</a>
+                    <p>
+                        <span class="price-tag">$72.99 CAD</span>
+                        <span>
+                            <s style="margin-left: 10px;  opacity: 0.6;" class="old-price">$129.99 CAD</s>
+                        </span>
+                    </p>
+                </article></li>
+            </ul>
+        </section>
             </div>
             <div class="subtotal-wrapper">
                 <h3 class="subtotal-title">Subtotal: </h3><div class="checkout-total"></div>
@@ -63,17 +169,21 @@
                             <s style="margin-left: 10px;  opacity: 0.6;" class="old-price">$129.99 CAD</s>
                         </span>
                     </p>
-                    <button class="collapsible">PRODUCT DESCRIPTION</button>
-                    <div class="collapsible-content">
-                        <p>Yo this some collpasible content fool.</p>
-                    </div>
-                    <button class="collapsible">SIZING</button>
-                    <div class="collapsible-content">
-                        <p>Yo this some collpasible content fool.</p>
-                    </div>
-                    <button class="collapsible">SHIPPING</button>
-                    <div class="collapsible-content">
-                        <p>Yo this some collpasible content fool.</p>
+                    <div class="collapsible-list">
+                        <button class="collapsible">PRODUCT DESCRIPTION</button>
+                        <div class="collapsible-content">
+                            <p>Created for Denim Tears from the Pool of Black Genius, Tremaine Emory's retrospective at the SCAD Museum of Art in Savannah, Georgia. The show places the Denim Tears archive alongside the Pool of Black Genius that shaped it, with works by Jacob Lawrence, Romare Bearden, Faith Ringgold, Arthur Jafa, and David Hammons. At its center stand scarecrows dressed in archival Denim Tears, there to scare off Jim Crow.
+                            </p><p>
+                            Produced in 100% cotton and cut to a regular fit with short sleeves, our SCAD Billboard Tee features a marquee sign graphic spelling out the exhibition title at the center chest. Finished with an archival black-and-white photograph of a river baptism across the upper back. Created in collaboration with the SCAD Museum of Art.</p>
+                        </div>
+                        <button class="collapsible">SIZING</button>
+                        <div class="collapsible-content">
+                            <p>Yo this some collpasible content fool.</p>
+                        </div>
+                        <button class="collapsible">SHIPPING</button>
+                        <div class="collapsible-content">
+                            <p>Yo this some collpasible content fool.</p>
+                        </div>
                     </div>
                 </div>
                 <article class="product-box-product-page">
@@ -90,20 +200,22 @@
                     </div>
                 </article>
                 <div class="product-buttons">
+                    <h3 class="size-list-title">SIZE</h3>
                     <ul class="size-list">
+                        <li><button class="size-buttons" aria-pressed="false">XS</button></li>
                         <li><button class="size-buttons" aria-pressed="false">S</button></li>
                         <li><button class="size-buttons" aria-pressed="false">M</button></li>
                         <li><button class="size-buttons" aria-pressed="false">L</button></li>
                         <li><button class="size-buttons" aria-pressed="false">XL</button></li>
                     </ul>
-                    <span class="add-to-cart-button"> ADD TO CART </span>
+                    <span class="product-page-button"> ADD TO BAG </span>
                         <a href="https://buy.stripe.com/test_28E8wH4fj6aM3Es3QDao800" class="product-page-button">BUY NOW</a>
                 </div>
         </section>
         <section id="store">
-            <h2 class="collection-title onScrollReveal">RELATED</h2>
+            <h2 class="recommended-title onScrollReveal">YOU MAY ALSO LIKE</h2>
             <ul class="product-list">
-                <li><article class="product-box onScrollReveal">
+                <li><article class="product-box ">
                     <div class="image-container">
                             <img src="product.webp" class="product-image-main">
                         <div class="product-carousel">
@@ -123,7 +235,7 @@
                         </span>
                     </p>
                 </article></li>
-                <li><article class="product-box onScrollReveal">
+                <li><article class="product-box">
                     <div class="image-container">
                         <img src="product2.2.avif" class="product-image-main">
 
@@ -143,7 +255,7 @@
                         </span>
                     </p>
                 </article></li>
-                <li><article class="product-box onScrollReveal">
+                <li><article class="product-box">
                     <div class="image-container">
                         <img src="product3.webp" class="product-image-main">
                         <div class="product-carousel">
@@ -164,7 +276,7 @@
                         </span>
                     </p>
                     </article></li>
-                    <li><article class="product-box onScrollReveal">
+                    <li><article class="product-box">
                     <div class="image-container">
                         <a href="index.html">
                             <img src="product.webp" class="product-image-main">
@@ -186,7 +298,7 @@
                         </span>
                     </p>
                 </article></li>
-                                <li><article class="product-box onScrollReveal">
+                                <li><article class="product-box">
                     <div class="image-container">
                         <img src="product3.webp" class="product-image-main">
                         <div class="product-carousel">
