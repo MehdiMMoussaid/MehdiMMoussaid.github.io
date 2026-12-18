@@ -28,7 +28,7 @@ const currentPage = document.body.getAttribute('data-page');
 
 document.addEventListener("DOMContentLoaded", function () {
     const productBoxes = document.querySelectorAll(
-    ".product-box, .recommended-product-box, .store-product, .product-box-product-page"
+    ".product-box, .recommended-product-box, .recommended-product-box-pp, .store-product, .product-box-product-page"
 );
 
     productBoxes.forEach(function (box) {
@@ -226,8 +226,7 @@ const sortCloseBtn = document.querySelector(".sort-menu-close");
 if (sortBtn && sortMenu && sortCloseBtn) {
     sortBtn.addEventListener("click", function() {
         function openSortMenu() {
-            sortMenu.style.border = "1px solid black";
-            sortMenu.style.width = window.innerWidth <= 768 ? "50%" : "30%";
+            sortMenu.style.width = window.innerWidth <= 768 ? "70%" : "30%";
             sortMenu.style.height = window.innerWidth <= 768 ? "auto" : "auto";
             sortMenu.style.display = "flex";
             sortMenu.classList.add("is-open");
