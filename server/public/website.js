@@ -516,7 +516,7 @@ function addItemToCart(product){
 const grids = document.querySelectorAll(".store-product-grid");
 const firstGridLimit = 8;
 const products = [
-({id: "brazil-away", mainImage: "product1.jpg", images: ["product1.avif", "product1.1.jpg"], name: "Brazil National Team 2026 Stadium Away", size:"M", price: "$72.99 CAD" }),
+({id: "brazil-away", mainImage: "product1.jpg", images: ["product1.avif", "product1.1.jpg", "jordanp.jpg"], name: "Brazil National Team 2026 Stadium Away", size:"M", price: "$72.99 CAD" }),
 ({id: "canada-nocta", mainImage: "product2.webp", images: ["product2.2.jpg","product2.webp"], name: "Canada x Nocta", size:"M", price: "$89.99 CAD" }),
 ({id: "barcelona-away", mainImage: "product3.3.jpg", images: ["kobe2.webp", "product3.3.jpg"], name: "F.C. Barcelona 2026/27 Stadium Away", size:"M", price: "$99.99 CAD" }),
 
@@ -806,6 +806,6 @@ function addToScrollingTitle(){
     scrollingBar.replaceChildren(track);
     });
 }
-
-
 addToScrollingTitle();
+
+
