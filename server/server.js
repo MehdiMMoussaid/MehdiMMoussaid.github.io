@@ -2,6 +2,12 @@ require(`dotenv`).config()
 const express = require(`express`)
 const app = express()
 
+const cors = require("cors");
+
+app.use(cors({
+    origin: "https://mehdimmoussaid.github.io"
+}));
+
 app.use(express.json())
 app.use(express.static(`public`))
 
@@ -36,4 +42,4 @@ app.post('/create-checkout-session', async (req, res) => {
     }
 });
 
-app.listen(3000)
+app.listen(process.env.PORT || 3000, "0.0.0.0");

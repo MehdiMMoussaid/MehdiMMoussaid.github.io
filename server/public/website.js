@@ -1,5 +1,5 @@
 const checkoutBtn = document.querySelector(".cart-btn");
-checkoutBtn.addEventListener("click", function(){
+checkoutBtn.addEventListener("click", function(event){
     console.log("Checkout")
     event.preventDefault();
 
@@ -8,7 +8,7 @@ checkoutBtn.addEventListener("click", function(){
         quantity: Number(item.dataset.quantity),
         size: item.querySelector('.cart-item-size').textContent.replace(/^SIZEL\s*/, "")
     }));
-    fetch('/create-checkout-session', {
+    fetch('https://your-render-service.onrender.com/create-checkout-session', {
         method: 'POST',
         headers: {
             'Content-Type': 'application/json'
@@ -222,25 +222,22 @@ submenuLinks.forEach(function(link) {
 const sortBtn = document.querySelector(".store-sort-btn"); 
 const sortMenu = document.querySelector("#sort-menu");
 const sortCloseBtn = document.querySelector(".sort-menu-close");
+const storeProductGrid = document.querySelector(".store-product-grid")
 
 if (sortBtn && sortMenu && sortCloseBtn) {
     sortBtn.addEventListener("click", function() {
         function openSortMenu() {
-            sortMenu.style.width = window.innerWidth <= 768 ? "70%" : "30%";
-            sortMenu.style.height = window.innerWidth <= 768 ? "auto" : "auto";
-            sortMenu.style.display = "flex";
-            sortMenu.classList.add("is-open");
+            sortMenu.style.visibility = "visible";
+            sortMenu.style.width = window.innerWidth <= 768 ? "30%" : "30%";
+            storeProductGrid.classList.toggle("sortmenu-is-open");
         }
         openSortMenu();
     });
 
     sortCloseBtn.addEventListener("click", function(){
         function closeSortMenu() {
-            sortMenu.style.border = "none";
         sortMenu.style.width = "0px";
-        sortMenu.style.height = "0px";
-        sortMenu.classList.remove("is-open");
-        sortMenu.style.display = "none";
+        storeProductGrid.classList.remove("sortmenu-is-open");
         }
         closeSortMenu();
     
@@ -377,6 +374,36 @@ if (addToCartBtn) {
     });
 }
 
+const buyNowBtn = document.querySelector(".buy-now-button");
+
+if (buyNowBtn) {
+    buyNowBtn.addEventListener("click", async function () {
+        const selectedSize = document.querySelector(".size-buttons.is-active");
+
+        if (!selectedSize) {
+            alert("Select a size first.");
+            return;
+        }
+
+        try {
+            const response = await fetch("https://your-render-service.onrender.com/create-checkout-session", {
+                method: "POST",
+                headers: {"Content-Type": "application/json"},
+                body: JSON.stringify({
+                    items: [{id: currentProduct.id, quantity: 1 }]
+                })
+            });
+            const data = await response.json();
+            if (!response.ok) throw new Error(data.error || "Checkout failed.");
+
+                window.location.assign(data.url);
+        } catch (error) {
+            console.error("Could not start checkout:", error);
+            alert("Could not start checkout. Please try again.");
+            }
+        });
+    }
+
 function updateRecommendedVisibility(cartList) {
     const recommended = cartList.querySelector("#recommended");
     if (recommended) {
@@ -422,7 +449,7 @@ function addItemToCart(product){
     item.classList.add("cart-item");
 
     const matchingproduct = products.find(candidate => candidate.name == product.name);
-    item.dataset.productId =  product.id || matchingProduct?.id || "";
+    item.dataset.productId =  product.id || matchingproduct?.id || "";
     item.dataset.price = product.price.replace(/[^\d.]/g, "");
 
     const image = document.createElement("img"); 
@@ -807,5 +834,3 @@ function addToScrollingTitle(){
     });
 }
 addToScrollingTitle();
-
-
