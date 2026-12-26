@@ -72,7 +72,7 @@ nav {
 .main-nav.scrolled #logo,
 .main-nav:hover .logo, 
 .main-nav.scrolled .logo{
-    filter: invert(0%);
+    filter: invert(100%);
 
 }
 .main-nav:hover ul li a, 
@@ -1239,6 +1239,45 @@ input[type="text"] {
     padding-top: 0px;
 }
 
+.page-loader {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: grid;
+    place-items: center;
+    background: rgb(0, 0, 0);
+    transition: opacity 300ms ease, visibility 300ms ease;
+}
+
+.page-loader.is-hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.maze-6 {
+  width: 70px;
+  aspect-ratio: 2;
+  background:
+    radial-gradient(farthest-side,#000 90%,#0000) 0 0/8px 8px,
+    linear-gradient(#fff 0 0) 100% 0/30px 10px,
+    linear-gradient(#fff 0 0) 0 100%/30px 10px,
+    repeating-linear-gradient(90deg,#fff 0 10px,#0000 0 30px);
+  background-repeat:no-repeat;
+  animation:m6 2s infinite;
+}
+@keyframes m6 {
+  0%    {background-position:left 1px bottom 1px,100% 0,0 100%,0 0}
+  12.5% {background-position:left 50% bottom 1px,100% 0,0 100%,0 0}
+  25%   {background-position:left 50% top 1px,100% 0,0 100%,0 0}
+  37.5% {background-position:right 1px top 1px,100% 0,0 100%,0 0}
+  50%   {background-position:right 1px bottom 1px,0 0,100% 100%,0 0}
+  62.5% {background-position:right 50% bottom 1px,0 0,100% 100%,0 0}
+  75%   {background-position:right 50% top 1px,0 0,100% 100%,0 0}
+  87.5% {background-position:left 1px top 1px,0 0,100% 100%,0 0}
+  100%  {background-position:left 1px bottom 1px,100% 0,0 100%,0 0}
+}
+
 @keyframes image-hover {
     0% {
     } 
@@ -1759,6 +1798,13 @@ input[type="text"] {
     color: rgb(251, 249, 249);
     font-family: 'Helvetica';
     font-size: 16px;
+    display: inline-block;
+}
+
+.about-subtitle{
+    color: rgb(251, 249, 249);
+    font-family: 'Tondu';
+    font-size: 24px;
     display: inline-block;
 }
 
@@ -2637,6 +2683,26 @@ img {
     align-self: auto;
 }
 
+.subtotal-text {
+    display: block;
+    font-family: 'Helvetica';
+    text-transform: uppercase;
+    color: rgb(113, 113, 113);
+    flex: 0 0 auto;
+    text-align: left;
+    flex-shrink: 0;
+    z-index: 10;
+    width: 100%;
+    top: auto;
+    padding: 0px;
+    font-weight: 700;
+    font-size: 9px;
+    padding-left: 18px;
+    margin: 0px;
+    position: static;
+}
+
+
 .subtotal-wrapper {
     display: flex;
     justify-content: space-between;
@@ -3019,8 +3085,12 @@ img {
 }
 
 .main-nav:hover {
-    background-color: rgb(236, 233, 233);
+    background-color: rgb(255, 255, 255);
     filter: invert(0%);
+}
+
+.main-nav:hover ul li {
+    filter: none;
 }
 
     .mobile-menu {
@@ -3058,7 +3128,8 @@ img {
 
     .price-tag {
         font-family:'Helvetica';
-        font-size: 2vh;
+        font-weight: 600;
+        font-size: 1.5vh;
         color: rgba(0, 0, 0, 0.9);
         margin: 0;
         line-height: 1.06em;
@@ -3076,7 +3147,8 @@ img {
 
     .product-title {
         display: -webkit-box;
-        font-size: 2vh;
+        font-size: 1.7vh;
+        text-align: center;
         -webkit-box-orient: vertical;
         -webkit-line-clamp: 2;
         overflow: hidden;
@@ -3241,6 +3313,12 @@ img {
     pointer-events: none;
 }
 
+#sort-menu.is-open { /* add a . */
+    visibility: visible;
+    width: 100%;
+    transition: 500ms ease;
+}
+
 .sort-menu-subtitle {
     position: static;
     font-family: "Archivo Narrow";
@@ -3274,7 +3352,7 @@ img {
 }
 
     #store {
-        padding: 20px 5px;
+        padding: 20px 0px;
         padding-right: 0px;
         padding-top: 82px;
         margin-top: -1px;
@@ -3298,7 +3376,7 @@ img {
     #store ul li {
         flex: 0 0 60%;
         white-space: normal;
-        min-width: var(--product-width); 
+        min-width: 380px; 
         scroll-snap-align: start;
     }
 
@@ -3313,11 +3391,15 @@ img {
 
     .product-box {
     min-width: 0;
-    min-height: 332px;
+    border: 1px solid whitesmoke;
+    min-height: 100px;
     width: 100%;
-    border: 1px solid black;
     padding: none;
     background: linear-gradient(rgba(251, 249, 249, 0.318), rgba(255, 255, 255, 0.575));
+    }
+
+    .product-list > li{
+    flex: 0 0 1000px;
     }
 
 
@@ -3401,7 +3483,7 @@ img {
 
     .scrolling-bar, 
     .scrolling-bar2{
-        height: 39px;
+        height: 50px;
     }
 
     .scrolling-bar2{
@@ -3465,7 +3547,7 @@ img {
     position: absolute;
     z-index: 0;
     width: 100%;
-    top: 3%;
+    top: 6%;
     padding: 20px 0px;
     height: auto;
     overflow: hidden;
@@ -3499,6 +3581,7 @@ img {
 
     .section4 {
         justify-content: flex-start;
+        border-top: 0px;
     }
 
 
@@ -3514,7 +3597,7 @@ img {
 }
 
     .slide-title {
-        font-size: clamp(1rem, 14vw, 17rem);
+        font-size: clamp(1rem, 24vw, 17rem);
         background-color: rgba(255, 255, 255, 0);
         top: 10%;
         width: 100%;
@@ -3707,7 +3790,7 @@ img {
     flex-shrink: 0;
     height: auto;
     width: 100%;
-    aspect-ratio: 3 / 4;
+    aspect-ratio: 5 / 6;
     overflow: hidden;
 }
 
@@ -3819,12 +3902,55 @@ img {
     --icon-primary-color: black;
     }
 
+    body[data-page="product-page"] {
+    --icon-primary-color: black;
+    }
+
+    .main-nav.scrolled{
+        background-color: black;
+        filter: none;
+    }
+
+    .main-nav.scrolled {
+        filter: invert(100%);
+    }
+
+    .main-nav.scrolled #logo{
+        filter: none;
+    }
+
+    .main-nav ul li a,
+    .mobile-menu-icon {
+        filter: none;
+    }
+
+    .cart-icon {
+        filter: none;
+    }
+
     body[data-page="store"] .main-nav.scrolled{
+        background-color: black;
+    }
+
+     body[data-page="product-page"] .main-nav.scrolled{
         background-color: black;
     }
 
         body[data-page="store"] .main-nav:hover{
         filter: none;
+    }
+
+    
+    body[data-page="store"] .main-nav:hover{
+        filter: none;
+    }
+
+        body[data-page="product-page"] .main-nav:hover{
+        background: black;
+    }
+
+    body[data-page="product-page"] .main-nav ul li a{
+        color: black;
     }
 
     body[data-page="store"] .main-nav{

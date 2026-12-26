@@ -1,3 +1,9 @@
+window.addEventListener("load", function () {
+    setTimeout(function () {
+        document.querySelector(".page-loader")?.classList.add("is-hidden");
+    }, 700);
+});
+
 const checkoutBtn = document.querySelector(".cart-btn");
 checkoutBtn.addEventListener("click", function(event){
     console.log("Checkout")
