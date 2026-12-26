@@ -3483,11 +3483,11 @@ img {
 
     .scrolling-bar, 
     .scrolling-bar2{
-        height: 50px;
+        height: 115px;
     }
 
     .scrolling-bar2{
-        height:  72px;
+        height:  115px;
     }
 
     #section1 + .scrolling-bar {
@@ -3515,11 +3515,13 @@ img {
     }
 
     .s-bar-text {
-        font-size: 4vw;
+        font-size: 7vw;
+        font-weight: 700;
     }
 
     .s-bar-text2 {
-     font-size: 4.7vw;
+     font-size: 7vw;
+     font-weight: 700;
 }
 
 .s-bar-track {
