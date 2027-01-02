@@ -231,23 +231,26 @@ const sortCloseBtn = document.querySelector(".sort-menu-close");
 const storeProductGrid = document.querySelector(".store-product-grid")
 
 if (sortBtn && sortMenu && sortCloseBtn) {
-    sortBtn.addEventListener("click", function() {
-        function openSortMenu() {
-            sortMenu.style.visibility = "visible";
-            sortMenu.style.width = window.innerWidth <= 768 ? "30%" : "30%";
+    function setSortMenuOpen(isOpen) {
+            sortMenu.classList.toggle("is-open", isOpen);
             storeProductGrid.classList.toggle("sortmenu-is-open");
+
+            
+            if (window.innerWidth <= 768) {
+                if (isOpen) {
+                    lenis.stop();
+                } else {
+                    lenis.start();
+                }
+            }
         }
-        openSortMenu();
+        sortBtn.addEventListener("click", function() {
+        setSortMenuOpen(!sortMenu.classList.contains("is-open"));
     });
 
-    sortCloseBtn.addEventListener("click", function(){
-        function closeSortMenu() {
-        sortMenu.style.width = "0px";
-        storeProductGrid.classList.remove("sortmenu-is-open");
-        }
-        closeSortMenu();
-    
 
+    sortCloseBtn.addEventListener("click", function() {
+        setSortMenuOpen(false);
     });
 }
 
@@ -840,3 +843,37 @@ function addToScrollingTitle(){
     });
 }
 addToScrollingTitle();
+
+var collapsible = document.getElementsByClassName("sort-menu-subtitle");
+var i;
+
+for (i = 0; i < collapsible.length; i++) {
+    collapsible[i].addEventListener("click", function() {
+        this.classList.toggle("active");
+        var content = this.nextElementSibling;
+        if (content.style.maxHeight){
+            content.style.maxHeight = null;
+        } else {
+            content.style.maxHeight = content.scrollHeight + "px";
+        }
+    });
+}
+
+if (collapsible.length > 0) {
+    const first = collapsible[0];
+    const content = first.nextElementSibling;
+
+    first.classList.add("active");
+    if (content) {
+        content.style.maxHeight = content.scrollHeight + "px";
+    }
+}
+
+document.addEventListener("DOMContentLoaded", function() {
+    const colorOption = document.querySelectorAll(".color-image");
+    colorOption.forEach(function(option) {
+        option.addEventListener("click", function() {
+            option.classList.toggle("active");
+        });
+    });
+});
